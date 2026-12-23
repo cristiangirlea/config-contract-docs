@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+/config-contract-docs
+*.exe
+/HANDOFF.md
