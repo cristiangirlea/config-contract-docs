@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "keys": [
+    { "name": "WORKERS", "required": true, "type": "int" },
+    { "name": "TRACE", "required": false, "type": "bool" },
+    { "name": "REQUEST_TIMEOUT", "required": false, "type": "int" },
+    { "name": "REGION", "required": true, "type": "string" },
+    { "name": "PORT", "required": false, "type": "string", "has_default": true },
+    { "name": "DEBUG", "required": false, "type": "bool", "has_default": true },
+    { "name": "DATABASE_URL", "required": false, "type": "url" },
+    { "name": "CACHE_TTL", "required": false, "type": "duration" },
+    { "name": "API_TOKEN", "required": true, "type": "string" }
+  ]
+}

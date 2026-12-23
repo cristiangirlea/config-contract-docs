@@ -1,0 +1,145 @@
+{
+  "format_version": 1,
+  "command": "compare",
+  "compatibility": "breaking",
+  "base_key_count": 8,
+  "head_key_count": 9,
+  "change_count": 9,
+  "breaking_count": 4,
+  "changes": [
+    {
+      "key": "CACHE_TTL",
+      "code": "default-removed",
+      "compatibility": "compatible",
+      "base": {
+        "requirement": "optional",
+        "type": "duration",
+        "has_default": true
+      },
+      "head": {
+        "requirement": "optional",
+        "type": "duration",
+        "has_default": false
+      },
+      "message": "a default is no longer declared"
+    },
+    {
+      "key": "DATABASE_URL",
+      "code": "requirement-changed",
+      "compatibility": "compatible",
+      "base": {
+        "requirement": "required",
+        "type": "url",
+        "has_default": false
+      },
+      "head": {
+        "requirement": "optional",
+        "type": "url",
+        "has_default": false
+      },
+      "message": "requirement changed"
+    },
+    {
+      "key": "DEBUG",
+      "code": "default-added",
+      "compatibility": "compatible",
+      "base": {
+        "requirement": "optional",
+        "type": "bool",
+        "has_default": false
+      },
+      "head": {
+        "requirement": "optional",
+        "type": "bool",
+        "has_default": true
+      },
+      "message": "a default is now declared"
+    },
+    {
+      "key": "LEGACY_MODE",
+      "code": "key-removed",
+      "compatibility": "breaking",
+      "base": {
+        "requirement": "optional",
+        "type": "bool",
+        "has_default": false
+      },
+      "head": null,
+      "message": "key is declared only in base"
+    },
+    {
+      "key": "PORT",
+      "code": "type-changed",
+      "compatibility": "compatible",
+      "base": {
+        "requirement": "optional",
+        "type": "int",
+        "has_default": true
+      },
+      "head": {
+        "requirement": "optional",
+        "type": "string",
+        "has_default": true
+      },
+      "message": "type changed"
+    },
+    {
+      "key": "REGION",
+      "code": "key-added",
+      "compatibility": "breaking",
+      "base": null,
+      "head": {
+        "requirement": "required",
+        "type": "string",
+        "has_default": false
+      },
+      "message": "key is declared only in head"
+    },
+    {
+      "key": "REQUEST_TIMEOUT",
+      "code": "type-changed",
+      "compatibility": "breaking",
+      "base": {
+        "requirement": "optional",
+        "type": "duration",
+        "has_default": false
+      },
+      "head": {
+        "requirement": "optional",
+        "type": "int",
+        "has_default": false
+      },
+      "message": "type changed"
+    },
+    {
+      "key": "TRACE",
+      "code": "key-added",
+      "compatibility": "compatible",
+      "base": null,
+      "head": {
+        "requirement": "optional",
+        "type": "bool",
+        "has_default": false
+      },
+      "message": "key is declared only in head"
+    },
+    {
+      "key": "WORKERS",
+      "code": "requirement-changed",
+      "compatibility": "breaking",
+      "base": {
+        "requirement": "optional",
+        "type": "int",
+        "has_default": false
+      },
+      "head": {
+        "requirement": "required",
+        "type": "int",
+        "has_default": false
+      },
+      "message": "requirement changed"
+    }
+  ],
+  "finding_count": 0,
+  "findings": []
+}

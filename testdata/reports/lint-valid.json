@@ -1,0 +1,34 @@
+{
+  "format_version": 1,
+  "command": "lint",
+  "status": "ok",
+  "key_count": 4,
+  "keys": [
+    {
+      "name": "API_TOKEN",
+      "requirement": "required",
+      "type": "string",
+      "has_default": false
+    },
+    {
+      "name": "DATABASE_URL",
+      "requirement": "required",
+      "type": "url",
+      "has_default": true
+    },
+    {
+      "name": "DEBUG",
+      "requirement": "optional",
+      "type": "bool",
+      "has_default": false
+    },
+    {
+      "name": "REQUEST_TIMEOUT",
+      "requirement": "optional",
+      "type": "duration",
+      "has_default": true
+    }
+  ],
+  "finding_count": 0,
+  "findings": []
+}
