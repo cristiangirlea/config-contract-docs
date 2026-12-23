@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "keys": [
+    { "name": "API_TOKEN", "required": true, "type": "string" },
+    { "name": "CACHE_TTL", "required": false, "type": "duration", "has_default": true },
+    { "name": "DATABASE_URL", "required": true, "type": "url" },
+    { "name": "DEBUG", "required": false, "type": "bool" },
+    { "name": "LEGACY_MODE", "required": false, "type": "bool" },
+    { "name": "PORT", "required": false, "type": "int", "has_default": true },
+    { "name": "REQUEST_TIMEOUT", "required": false, "type": "duration" },
+    { "name": "WORKERS", "required": false, "type": "int" }
+  ]
+}

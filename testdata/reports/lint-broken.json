@@ -1,0 +1,45 @@
+{
+  "format_version": 1,
+  "command": "lint",
+  "status": "findings",
+  "key_count": 0,
+  "keys": [],
+  "finding_count": 5,
+  "findings": [
+    {
+      "source": "env",
+      "line": 7,
+      "code": "duplicate-key",
+      "key": "DATABASE_URL",
+      "message": "key is declared more than once"
+    },
+    {
+      "source": "env",
+      "line": 10,
+      "code": "unknown-type",
+      "key": "CACHE_SIZE",
+      "message": "declared type is not supported"
+    },
+    {
+      "source": "env",
+      "line": 12,
+      "code": "undocumented-key",
+      "key": "UNDOCUMENTED",
+      "message": "key has no declared metadata"
+    },
+    {
+      "source": "env",
+      "line": 15,
+      "code": "invalid-name",
+      "key": "",
+      "message": "name must match [A-Z][A-Z0-9_]* and be at most 128 bytes"
+    },
+    {
+      "source": "env",
+      "line": 18,
+      "code": "unterminated-value",
+      "key": "UNTERMINATED",
+      "message": "value is malformed or spans lines; parsing stopped"
+    }
+  ]
+}

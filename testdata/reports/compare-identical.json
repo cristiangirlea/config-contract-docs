@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "command": "compare",
+  "compatibility": "identical",
+  "base_key_count": 8,
+  "head_key_count": 8,
+  "change_count": 0,
+  "breaking_count": 0,
+  "changes": [],
+  "finding_count": 0,
+  "findings": []
+}

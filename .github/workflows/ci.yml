@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Use the runner's preinstalled Go and forbid module or toolchain downloads.
+  GOPROXY: "off"
+  GOTOOLCHAIN: local
+
+# The gates are separate jobs so that a formatting failure is not mistaken for
+# a failing test. CONTRIBUTING.md lists the same commands for local use.
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: go version
+      - name: gofmt
+        run: |
+          gofmt -d .
+          test -z "$(gofmt -l .)"
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: go vet ./...
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: go version
+      - run: go test -count=1 -v ./...
+
+  # Runs the built binary against the synthetic fixtures and compares its
+  # output and exit codes with the files that the tests also use.
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: go build -o "$RUNNER_TEMP/config-contract-docs" ./cmd/config-contract-docs
+      - name: Compare output with fixtures
+        shell: bash
+        run: |
+          bin="$RUNNER_TEMP/config-contract-docs"
+          out="$RUNNER_TEMP/actual"
+
+          # check EXIT_CODE EXPECTED_FILE ARGUMENTS...
+          check() {
+            want="$1"; expected="$2"; shift 2
+            code=0
+            "$bin" "$@" > "$out" || code=$?
+            echo "exit $code: config-contract-docs $*"
+            test "$code" -eq "$want"
+            diff "$expected" "$out"
+          }
+
+          check 0 testdata/valid/CONFIG.md generate -env testdata/valid/.env.example
+          check 0 testdata/valid/CONFIG.md generate -schema testdata/valid/app.contract.json
+          check 0 testdata/reports/lint-valid.json lint -env testdata/valid/.env.example -schema testdata/valid/app.contract.json -format json
+          check 1 testdata/reports/lint-broken.json lint -env testdata/broken/.env.example -format json
+          check 1 testdata/reports/verify-drift.json verify -env testdata/valid/.env.example -docs testdata/broken/drift.md -format json
+          check 1 testdata/reports/compare-breaking.json compare -base testdata/compare/base.contract.json -head testdata/compare/head.contract.json -format json
+          check 0 testdata/reports/compare-identical.json compare -base testdata/compare/base.contract.json -head testdata/compare/base.contract.json -format json
+          check 2 /dev/null lint -env .env -format json
+          "$bin" verify -env testdata/valid/.env.example -docs testdata/valid/CONFIG.md
+          "$bin" version

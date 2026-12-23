@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "command": "verify",
+  "status": "findings",
+  "key_count": 0,
+  "keys": [],
+  "finding_count": 2,
+  "findings": [
+    {
+      "source": "docs",
+      "line": 6,
+      "code": "docs-drift",
+      "key": "API_TOKEN",
+      "message": "documented metadata differs from the contract"
+    },
+    {
+      "source": "docs",
+      "line": 9,
+      "code": "duplicate-docs",
+      "key": "DEBUG",
+      "message": "key is documented more than once"
+    }
+  ]
+}
